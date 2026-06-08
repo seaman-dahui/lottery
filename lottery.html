@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>人员抽签</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        display: flex;
+        flex-direction: column;
+        height: calc(100vh);
+        background-image: url("./happy.webp");
+        background-size: cover;
+        background-repeat: no-repeat;
+      }
+      .titleWrap {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .title {
+        margin-bottom: 120px;
+        font-size: 100px;
+        font-weight: 600;
+
+        color: gold;
+      }
+      .winner {
+        width: 300px;
+        height: 80px;
+        line-height: 80px;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        text-align: center;
+
+        font-size: 50px;
+      }
+      .btnWrap {
+        margin: 0 0 10px 20px;
+      }
+      .button {
+        cursor: pointer;
+        opacity: 0.6;
+      }
+      .button:hover {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="titleWrap">
+        <div class="title">上海正之智能科技有限公司</div>
+        <div class="winner" id="winnerMessage"></div>
+      </div>
+
+      <div class="btnWrap">
+        <button class="button" id="resetBtn" onclick="reset()">重置</button>
+        <button class="button" id="startBtn" onclick="start()">开始</button>
+        <button class="button" id="endBtn" onclick="drawWinner()">
+          就是你了
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // 人员列表
+      var participants = [
+          "季晶",
+          "李冰",
+          "李乐康",
+          "李玉飞",
+          "马金涛",
+          "郗志源",
+          "王琼",
+        ],
+        // 定时器
+        timer = undefined,
+        // 重置按钮
+        resetBtn = document.getElementById("resetBtn"),
+        // 开始按钮
+        startBtn = document.getElementById("startBtn"),
+        // 结束按钮
+        endBtn = document.getElementById("endBtn"),
+        winnerMessage = document.getElementById("winnerMessage");
+
+      // 初始化  重置、结束按钮隐藏
+      resetBtn.style.display = "none";
+      endBtn.style.display = "none";
+
+      // 点击开始
+      function start() {
+        startBtn.style.display = "none";
+        endBtn.style.display = "inline-block";
+        function scrollName() {
+          timer = requestAnimationFrame(() => {
+            // 随机选取一个参与者
+            const randomIndex = Math.floor(Math.random() * participants.length);
+            const winner = participants[randomIndex];
+
+            // 显示中奖者
+            winnerMessage.textContent = winner;
+            scrollName();
+          });
+        }
+
+        scrollName();
+      }
+
+      // 点击结束
+      function drawWinner() {
+        resetBtn.style.display = "inline-block";
+        endBtn.style.display = "none";
+        cancelAnimationFrame(timer);
+      }
+
+      // 重置
+      function reset() {
+        resetBtn.style.display = "none";
+        startBtn.style.display = "inline-block";
+        winnerMessage.textContent = "";
+      }
+
+    </script>
+  </body>
+</html>
